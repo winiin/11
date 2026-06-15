@@ -8,77 +8,52 @@
 </head>
 <body>
     <div class="container">
-        <!-- Пост - белый фон -->
-        <article class="post">
-            <div class="post-icon">💜✨</div>
-            <h1>Лавандовое настроение</h1>
-            <p>Привет! Этот пост наполнен нежными фиолетовыми оттенками. Этот цвет создает атмосферу спокойствия 🌸</p>
-        </article>
+        <!-- ПОСТ -->
+        <div class="post-card">
+            <h1># Лавандовое настроение</h1>
+            <p>Привет! Этот пост наполнен нежными фиолетовыми оттенками. </p>
+            <hr>
+            <div class="post-footer">✨ лаванда · фиолетовый · уют ✨</div>
+        </div>
 
-        <!-- Форма - бледно-фиолетовая/лавандовая -->
-        <form id="commentForm" class="comment-form">
-            <h2>
-                <span>✧</span> 
-                Оставить комментарий
-                <span>✧</span>
-            </h2>
-            
-            <div class="form-group">
-                <label for="name">Имя</label>
-                <input 
-                    type="text" 
-                    id="name" 
-                    name="name"
-                    placeholder=" "
-                    aria-describedby="name-error"
-                >
-                <div id="name-error" class="error-message" style="display: none;"></div>
-            </div>
-
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input 
-                    type="email" 
-                    id="email" 
-                    name="email"
-                    placeholder=" "
-                    aria-describedby="email-error"
-                >
-                <div id="email-error" class="error-message" style="display: none;"></div>
-            </div>
-
-            <div class="form-group">
-                <label for="comment">Комментарий (минимум 5 символов)</label>
-                <textarea 
-                    id="comment" 
-                    name="comment" 
-                    rows="4"
-                    placeholder=" "
-                    aria-describedby="comment-error"
-                ></textarea>
-                <div id="comment-error" class="error-message" style="display: none;"></div>
-            </div>
-
-            <button type="submit">
-                💜 Отправить комментарий 💜
-            </button>
-        </form>
-
-        <!-- Список комментариев - чёрный фон с фиолетовыми акцентами -->
-        <div class="comments-section">
-            <h2>
-                ✦ Комментарии ✦
-                <span id="commentsCount" class="comments-count">0</span>
-            </h2>
-            <div id="commentsList">
-                <div class="empty-comments">
-                    ✧ Пока нет комментариев ✧<br>
-                    Будьте первым, кто украсит этот пост!
+        <!-- ФОРМА КОММЕНТАРИЯ -->
+        <div class="form-lavender">
+            <div class="form-title">🏠 Оставить комментарий 🏠</div>
+            <form id="commentForm">
+                <div class="form-group">
+                    <label for="name">Имя</label>
+                    <input type="text" id="name" name="name" aria-describedby="name-error">
+                    <div id="name-error" class="error-message" style="display: none;"></div>
                 </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" aria-describedby="email-error">
+                    <div id="email-error" class="error-message" style="display: none;"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="comment">Комментарий (минимум 5 символов)</label>
+                    <textarea id="comment" name="comment" rows="3" aria-describedby="comment-error"></textarea>
+                    <div id="comment-error" class="error-message" style="display: none;"></div>
+                </div>
+
+                <button type="submit" class="btn-send">💬 Отправить комментарий</button>
+            </form>
+            <div class="windows-hint">⚙️ Активация Windows<br>Чтобы активировать Windows, перейдите в раздел "Параметры".</div>
+        </div>
+
+        <!-- КОММЕНТАРИИ -->
+        <div class="comments-white">
+            <div class="comments-header">
+                <h2>📝 Комментарии</h2>
+                <span class="badge-count" id="commentsCount">0</span>
+            </div>
+            <div id="commentsList">
+                <div class="empty-message">🌸 Пока нет комментариев. Будьте первым! ✨</div>
             </div>
         </div>
     </div>
-    <div class="lavender-bg">🌸💜🌸</div>
 
     <script src="script.js"></script>
 </body>
