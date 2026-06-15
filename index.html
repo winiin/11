@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💜 Лавандовые комментарии | Фиолетовая тема</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #2d1b2e 0%, #1a0f1f 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        /* Пост - белый с лавандовыми акцентами */
+        .post {
+            background: white;
+            border-radius: 24px;
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(180, 130, 200, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .post:hover {
+            transform: translateY(-3px);
+        }
+
+        .post h1 {
+            color: #2d1b2e;
+            margin-bottom: 16px;
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6b3e7e, #9b59b6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .post p {
+            color: #4a3a4e;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .post-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        /* Форма - бледно-фиолетовая/лавандовая */
+        .comment-form {
+            background: linear-gradient(135deg, #f5f0f8 0%, #ede5f2 100%);
+            border-radius: 24px;
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(156, 111, 179, 0.3);
+        }
+
+        .comment-form h2 {
+            color: #2d1b2e;
+            margin-bottom: 24px;
+            font-size: 26px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #3d2a42;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #d4c4e0;
+            border-radius: 16px;
+            font-size: 15px;
+            font-family: inherit;
+            background: white;
+            transition: all 0.3s ease;
+            color: #2d1b2e;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #9b59b6;
+            box-shadow: 0 0 0 4px rgba(155, 89, 182, 0.1);
+        }
+
+        input.error-border, textarea.error-border {
+            border-color: #c0392b;
+            background-color: #fff5f5;
+        }
+
+        .error-message {
+            color: #c0392b;
+            font-size: 13px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+
+        .error-message::before {
+            content: "✧";
+            font-size: 14px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #7c3a8f 0%, #9b59b6 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(124, 58, 143, 0.3);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #6b2d7e 0%, #8e44ad 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(124, 58, 143, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:focus-visible {
+            outline: 3px solid #e8d5f0;
+            outline-offset: 2px;
+        }
+
+        /* Секция комментариев - чёрный с фиолетовым */
+        .comments-section {
+            background: #1a1120;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(156, 111, 179, 0.4);
+        }
+
+        .comments-section h2 {
+            color: #e8d5f0;
+            margin-bottom: 24px;
+            font-size: 26px;
+            font-weight: 600;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .comments-count {
+            font-size: 16px;
+            color: #b87fd6;
+            font-weight: normal;
+            background: rgba(156, 111, 179, 0.2);
+            padding: 4px 12px;
+            border-radius: 40px;
+        }
+
+        .empty-comments {
+            text-align: center;
+            color: #b07fc9;
+            padding: 48px;
+            background: #241b2a;
+            border-radius: 20px;
+            font-size: 15px;
+            border: 1px dashed #7c3a8f;
+        }
+
+        .comment {
+            background: #241b2a;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 16px;
+            transition: all 0.2s ease;
+            border-left: 4px solid #9b59b6;
+        }
+
+        .comment:hover {
+            background: #2d2235;
+            transform: translateX(5px);
+        }
+
+        .comment:last-child {
+            margin-bottom: 0;
+        }
+
+        .comment-header {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .comment-name {
+            font-weight: 700;
+            color: #e8d5f0;
+            font-size: 17px;
+            background: rgba(156, 111, 179, 0.2);
+            padding: 4px 12px;
+            border-radius: 40px;
+        }
+
+        .comment-email {
+            color: #b87fd6;
+            font-size: 13px;
+        }
+
+        .comment-text {
+            color: #d6c4e0;
+            line-height: 1.6;
+            margin: 0;
+            font-size: 15px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 16px;
+            }
+            
+            .post, .comment-form, .comments-section {
+                padding: 20px;
+            }
+            
+            .comment-header {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        /* Стили для кнопки и анимации */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .comment {
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Лавандовый декор */
+        .lavender-bg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            opacity: 0.1;
+            pointer-events: none;
+            font-size: 80px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Пост - белый фон -->
+        <article class="post">
+            <div class="post-icon">💜✨</div>
+            <h1>Лавандовое настроение</h1>
+            <p>Привет! Этот пост наполнен нежны фиолетовыми оттенками,они оттенки спокойствия 🌸</p>
+        </article>
+
+        <!-- Форма - бледно-фиолетовая/лавандовая -->
+        <form id="commentForm" class="comment-form">
+            <h2>
+                <span>✧</span> 
+                Оставить комментарий
+                <span>✧</span>
+            </h2>
+            
+            <div class="form-group">
+                <label for="name">Имя</label>
+                <input 
+                    type="text" 
+                    id="name" 
+                    name="name"
+                    placeholder=" "
+                    aria-describedby="name-error"
+                >
+                <div id="name-error" class="error-message" style="display: none;"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email"
+                    placeholder=" "
+                    aria-describedby="email-error"
+                >
+                <div id="email-error" class="error-message" style="display: none;"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="comment">Комментарий (минимум 5 символов)</label>
+                <textarea 
+                    id="comment" 
+                    name="comment" 
+                    rows="4"
+                    placeholder=" "
+                    aria-describedby="comment-error"
+                ></textarea>
+                <div id="comment-error" class="error-message" style="display: none;"></div>
+            </div>
+
+            <button type="submit">
+                💜 Отправить комментарий 💜
+            </button>
+        </form>
+
+        <!-- Список комментариев - чёрный фон с фиолетовыми акцентами -->
+        <div class="comments-section">
+            <h2>
+                ✦ Комментарии ✦
+                <span id="commentsCount" class="comments-count">0</span>
+            </h2>
+            <div id="commentsList">
+                <div class="empty-comments">
+                    ✧ Пока нет комментариев ✧<br>
+                    Будьте первым, кто украсит этот пост!
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="lavender-bg">🌸💜🌸</div>
+
+    <script>
+        // Получаем элементы DOM
+        const form = document.getElementById('commentForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const commentInput = document.getElementById('comment');
+        const commentsList = document.getElementById('commentsList');
+        const commentsCountSpan = document.getElementById('commentsCount');
+
+        // Элементы для ошибок
+        const nameError = document.getElementById('name-error');
+        const emailError = document.getElementById('email-error');
+        const commentError = document.getElementById('comment-error');
+
+        // Хранилище комментариев (useState аналог)
+        let comments = [];
+
+        // Функция отображения ошибки
+        function showError(inputElement, errorElement, message) {
+            inputElement.classList.add('error-border');
+            errorElement.textContent = message;
+            errorElement.style.display = 'flex';
+            inputElement.setAttribute('aria-invalid', 'true');
+        }
+
+        // Функция скрытия ошибки
+        function hideError(inputElement, errorElement) {
+            inputElement.classList.remove('error-border');
+            errorElement.style.display = 'none';
+            inputElement.setAttribute('aria-invalid', 'false');
+        }
+
+        // Валидация формы
+        function validateForm() {
+            let isValid = true;
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            const comment = commentInput.value.trim();
+
+            // Валидация имени
+            if (name === '') {
+                showError(nameInput, nameError, 'Имя не должно быть пустым');
+                isValid = false;
+            } else {
+                hideError(nameInput, nameError);
+            }
+
+            // Валидация email
+            if (email === '') {
+                showError(emailInput, emailError, 'Email не должен быть пустым');
+                isValid = false;
+            } else if (!email.includes('@')) {
+                showError(emailInput, emailError, 'Email должен содержать символ @');
+                isValid = false;
+            } else {
+                hideError(emailInput, emailError);
+            }
+
+            // Валидация комментария
+            if (comment === '') {
+                showError(commentInput, commentError, 'Комментарий не должен быть пустым');
+                isValid = false;
+            } else if (comment.length < 5) {
+                showError(commentInput, commentError, 'Комментарий должен содержать минимум 5 символов');
+                isValid = false;
+            } else {
+                hideError(commentInput, commentError);
+            }
+
+            return isValid;
+        }
+
+        // Рендер списка комментариев
+        function renderComments() {
+            if (comments.length === 0) {
+                commentsList.innerHTML = '<div class="empty-comments">✧ Пока нет комментариев ✧<br>Будьте первым, кто украсит этот пост!</div>';
+                commentsCountSpan.textContent = '0';
+                return;
+            }
+
+            commentsCountSpan.textContent = comments.length;
+            
+            const commentsHTML = comments.map(comment => `
+                <div class="comment">
+                    <div class="comment-header">
+                        <span class="comment-name">💜 ${escapeHtml(comment.name)}</span>
+                        <span class="comment-email">📧 ${escapeHtml(comment.email)}</span>
+                    </div>
+                    <p class="comment-text">${escapeHtml(comment.text)}</p>
+                </div>
+            `).join('');
+            
+            commentsList.innerHTML = commentsHTML;
+        }
+
+        // Защита от XSS (экранирование HTML)
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // Очистка формы
+        function clearForm() {
+            nameInput.value = '';
+            emailInput.value = '';
+            commentInput.value = '';
+            hideError(nameInput, nameError);
+            hideError(emailInput, emailError);
+            hideError(commentInput, commentError);
+        }
+
+        // Обработчик отправки формы
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            if (validateForm()) {
+                // Создаём новый комментарий
+                const newComment = {
+                    id: Date.now(),
+                    name: nameInput.value.trim(),
+                    email: emailInput.value.trim(),
+                    text: commentInput.value.trim()
+                };
+
+                // Добавляем в начало списка (как useState)
+                comments.unshift(newComment);
+                
+                // Перерисовываем комментарии
+                renderComments();
+                
+                // Очищаем форму
+                clearForm();
+            }
+        }
+
+        // Очистка ошибки при вводе (реалтайм валидация для удобства)
+        nameInput.addEventListener('input', () => {
+            if (nameInput.value.trim() !== '') {
+                hideError(nameInput, nameError);
+            }
+        });
+
+        emailInput.addEventListener('input', () => {
+            const email = emailInput.value.trim();
+            if (email !== '' && email.includes('@')) {
+                hideError(emailInput, emailError);
+            }
+        });
+
+        commentInput.addEventListener('input', () => {
+            const comment = commentInput.value.trim();
+            if (comment !== '' && comment.length >= 5) {
+                hideError(commentInput, commentError);
+            }
+        });
+
+        // Вешаем обработчик на форму
+        form.addEventListener('submit', handleSubmit);
+    </script>
+</body>
+</html>
